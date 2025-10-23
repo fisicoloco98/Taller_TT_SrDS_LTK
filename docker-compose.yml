@@ -1,0 +1,39 @@
+services:
+  jupyter:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: sds_jupyter
+    ports:
+      - "8888:8888"
+    environment:
+      - JUPYTER_TOKEN=dev
+      - DATABASE_URL=postgresql+psycopg://ds:ds@postgres:5432/dsdb
+    volumes:
+      - ./:/workspace
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: sds_postgres
+    environment:
+      - POSTGRES_USER=ds
+      - POSTGRES_PASSWORD=ds
+      - POSTGRES_DB=dsdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql/init:/docker-entrypoint-initdb.d:ro
+
+  adminer:
+    image: adminer:latest
+    container_name: sds_adminer
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+
+volumes:
+  pgdata:

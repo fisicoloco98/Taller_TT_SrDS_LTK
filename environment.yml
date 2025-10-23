@@ -1,0 +1,30 @@
+name: sds
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - jupyterlab
+  - ipykernel
+  - pandas
+  - numpy
+  - scipy
+  - matplotlib
+  - seaborn
+  - plotly
+  - scikit-learn
+  - xgboost
+  - statsmodels
+  - sqlalchemy
+  - psycopg
+  - sqlite
+  - python-dotenv
+  - pytest
+  - requests
+  - openpyxl
+  - pyarrow
+  - tqdm
+  - pip:
+      - ipython-sql
+      - jupysql
+      - notebook
